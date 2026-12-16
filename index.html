@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#090d16">
+  <title>JEEVAN LAL GARASIYA – OPEN WORLD</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <div id="loading-screen">
+      <div class="brand">JEEVAN LAL GARASIYA</div>
+      <div class="subbrand">OPEN WORLD · THE UNDERWORLD</div>
+      <div class="loading-track"><span id="loading-bar"></span></div>
+      <p id="loading-text">गेम तैयार हो रहा है...</p>
+    </div>
+
+    <div id="main-menu" class="overlay">
+      <div class="menu-panel">
+        <div class="eyebrow">WELCOME TO GARASIYA CITY</div>
+        <h1>JEEVAN LAL<br><span>OPEN WORLD</span></h1>
+        <p>अपनी दुनिया बनाइए। शहर घूमिए। मिशन पूरे कीजिए।</p>
+        <button id="play-btn" class="primary">गेम शुरू करें</button>
+        <button id="character-btn">कैरेक्टर चुनें</button>
+        <button id="help-btn">कंट्रोल और मदद</button>
+        <div class="menu-note">Phase 1 · Playable 3D Browser Demo</div>
+      </div>
+    </div>
+
+    <div id="character-menu" class="overlay hidden">
+      <div class="small-panel">
+        <h2>अपना कैरेक्टर चुनें</h2>
+        <div id="character-list" class="character-list"></div>
+        <button id="character-done" class="primary">चुनाव पूरा</button>
+      </div>
+    </div>
+
+    <div id="help-menu" class="overlay hidden">
+      <div class="small-panel">
+        <h2>गेम कंट्रोल</h2>
+        <p><b>मोबाइल:</b> स्क्रीन के बाएँ जॉयस्टिक से चलें। दाएँ बटन से कूदें, दौड़ें और गाड़ी में बैठें।</p>
+        <p><b>कंप्यूटर:</b> W A S D से चलें, Shift से दौड़ें, Space से कूदें, E से गाड़ी में बैठें/बाहर आएँ। माउस से कैमरा घुमाएँ।</p>
+        <p>स्कॉर्पियो के पास जाकर E दबाएँ। मिशन मार्कर तक पहुँचकर मिशन पूरा करें।</p>
+        <button id="help-close" class="primary">समझ गया</button>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-brand">JLG <span>OPEN WORLD</span></div>
+        <div class="hud-stats">
+          <div>₹ <b id="money">2500</b></div>
+          <div id="clock">08:00</div>
+          <div id="weather">☀ साफ मौसम</div>
+        </div>
+      </div>
+      <div class="hud-left">
+        <div class="mini-map"><div class="map-cross"></div><span>GARASIYA CITY</span><i id="map-dot"></i></div>
+        <div class="mission-box">
+          <small>वर्तमान मिशन</small>
+          <b id="mission-title">शहर में आपका स्वागत है</b>
+          <span id="mission-text">पीले मार्कर तक पहुँचें।</span>
+        </div>
+      </div>
+      <div class="hud-bottom">
+        <div class="status"><span id="character-name">जीवन लाल</span><div class="health"><i></i></div></div>
+        <div id="vehicle-info" class="vehicle-info hidden">BLACK SCORPIO · <span id="speed">0</span> KM/H</div>
+      </div>
+      <button id="pause-btn" class="pause">Ⅱ</button>
+    </div>
+
+    <div id="pause-menu" class="overlay hidden">
+      <div class="small-panel">
+        <h2>गेम रोक दिया गया</h2>
+        <button id="resume-btn" class="primary">जारी रखें</button>
+        <button id="save-btn">गेम सेव करें</button>
+        <button id="back-menu-btn">मुख्य मेन्यू</button>
+      </div>
+    </div>
+
+    <div id="touch-controls" class="hidden">
+      <div id="joystick" class="joystick"><div id="stick-knob"></div></div>
+      <div class="touch-actions">
+        <button id="jump-touch">JUMP</button>
+        <button id="run-touch">RUN</button>
+        <button id="enter-touch" class="action">ENTER</button>
+      </div>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
